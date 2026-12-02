@@ -21,7 +21,26 @@ class SnakeGame(QGraphicsView):
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_game)
         
-        self.start_game()
+        # starting game by button
+        self.game_started = False
+        self.setFocusPolicy(Qt.StrongFocus)
+        self.init_screen()
+
+    def init_screen(self):
+        start_text = self.scene().addText("Press any key to start", QFont("Arial", 18))
+        text_width = start_text.boundingRect().width()
+        text_height = start_text.boundingRect().height()
+        text_x = (GRID_WIDTH * CELL_SIZE - text_width) / 2
+        text_y = (GRID_HEIGHT * CELL_SIZE - text_height) / 2
+        start_text.setPos(text_x, text_y)
+
+    def keyPressEvent(self, event):
+        if not self.game_started:
+            self.game_started = True
+            self.scene().clear()
+            self.start_game()
+            event.accept()
+            return
 
     def keyPressEvent(self, event):
         key = event.key()
