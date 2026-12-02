@@ -42,7 +42,6 @@ class SnakeGame(QGraphicsView):
             event.accept()
             return
 
-    def keyPressEvent(self, event):
         key = event.key()
         if key in (Qt.Key_Left, Qt.Key_Right, Qt.Key_Up, Qt.Key_Down):
             # päivitetään suunta vain jos se ei ole vastakkainen valitulle suunnalle
@@ -54,7 +53,6 @@ class SnakeGame(QGraphicsView):
                 self.direction = key
             elif key == Qt.Key_Down and self.direction != Qt.Key_Up:
                 self.direction = key
-
     def update_game(self):
         head_x, head_y = self.snake[0]
 
